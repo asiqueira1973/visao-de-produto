@@ -38,6 +38,7 @@ export function BotaoDeAtualizar() {
       // largura nenhuma.
       aria-label={pendente ? "Atualizando os dados desta tela" : "Atualizar os dados desta tela"}
       aria-busy={pendente}
+      className="botao-de-atualizar"
       style={{
         height: 30,
         padding: "0 11px",

@@ -7,14 +7,17 @@
  *            ativo por vez, e traz o rodapé com o usuário e a saída.
  * Recebe:    os projetos da conta, o slug do projeto aberto e o e-mail de quem
  *            está logado.
- * Devolve:   a coluna de 248px à esquerda de todas as telas autenticadas.
+ * Devolve:   a coluna de 248px à esquerda de todas as telas autenticadas. No
+ *            celular, uma barra no topo e a mesma coluna numa gaveta.
  * Implementa: seção 13.1 — grupos com título em negrito e caixa normal, itens
  *             indentados sem marcador, hairline entre grupos, item ativo em
- *             pílula na cor primária, rodapé com sair.
+ *             pílula na cor primária, rodapé com sair. A versão de celular é a
+ *             divergência 29; o que muda entre as duas vive em globals.css.
  */
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 /** Um projeto, do ponto de vista do menu. */
 export interface ItemDeProjeto {
@@ -86,21 +89,82 @@ export function MenuLateral({
   ehAdmin?: boolean;
 }) {
   const caminhoAtual = usePathname();
+  const router = useRouter();
+  const [aberto, setAberto] = useState(false);
+  const [atualizando, iniciarTransicao] = useTransition();
+  const botaoDoMenu = useRef<HTMLButtonElement>(null);
+  const gaveta = useRef<HTMLElement>(null);
+
+  // Gaveta aberta: o foco entra nela, Esc fecha, e ao fechar o foco volta para o
+  // botão que a abriu (seção 14).
+  useEffect(() => {
+    if (!aberto) return;
+    const botao = botaoDoMenu.current;
+    gaveta.current?.focus();
+    function aoTeclar(e: KeyboardEvent) {
+      if (e.key === "Escape") setAberto(false);
+    }
+    window.addEventListener("keydown", aoTeclar);
+    return () => {
+      window.removeEventListener("keydown", aoTeclar);
+      botao?.focus();
+    };
+  }, [aberto]);
+
   // O projeto aberto sai da própria URL (/p/<slug>/...), para o layout não
   // precisar repassar o que o roteador já sabe.
   const slugAtivo = caminhoAtual.match(/^\/p\/([^/]+)/)?.[1];
   const projetoAtivo = projetos.find((p) => p.slug === slugAtivo);
 
+  // O título da barra diz onde a pessoa está, já que o menu fica escondido.
+  const telaDoProjeto = TELAS_DO_PROJETO.find((t) => caminhoAtual.endsWith(`/${t.caminho}`));
+  const titulo = projetoAtivo
+    ? [projetoAtivo.nome, telaDoProjeto?.rotulo].filter(Boolean).join(" · ")
+    : (TELAS_DA_CONTA.find((t) => t.caminho === caminhoAtual)?.rotulo ?? "Visão de Produto");
+
   return (
+    <>
+    <header className="barra-do-celular">
+      <button
+        ref={botaoDoMenu}
+        className="botao-do-menu"
+        onClick={() => setAberto(true)}
+        aria-label="Abrir o menu"
+        aria-expanded={aberto}
+        aria-controls="menu-lateral"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <span>{titulo}</span>
+      {/* Instalado, o app não tem o recarregar do navegador: sem este botão, ver
+          evento novo exigiria fechar e abrir. */}
+      <button
+        className="botao-do-menu"
+        onClick={() => iniciarTransicao(() => router.refresh())}
+        disabled={atualizando}
+        aria-label={atualizando ? "Atualizando os dados desta tela" : "Atualizar os dados desta tela"}
+        aria-busy={atualizando}
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={atualizando ? "girando" : undefined}>
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <path d="M21 3v6h-6" />
+        </svg>
+      </button>
+    </header>
+
+    {aberto && <div className="fundo-do-menu" onClick={() => setAberto(false)} />}
+
     <aside
-      style={{
-        width: 248,
-        flex: "none",
-        borderRight: "1px solid var(--line)",
-        background: "var(--panel)",
-        display: "flex",
-        flexDirection: "column",
-        height: "100vh",
+      id="menu-lateral"
+      ref={gaveta}
+      tabIndex={-1}
+      className={aberto ? "menu-lateral aberto" : "menu-lateral"}
+      style={{ outline: "none" }}
+      // Escolher um destino fecha a gaveta, inclusive quando é a tela atual.
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a")) setAberto(false);
       }}
     >
       <div
@@ -231,5 +295,6 @@ export function MenuLateral({
         </div>
       </div>
     </aside>
+    </>
   );
 }

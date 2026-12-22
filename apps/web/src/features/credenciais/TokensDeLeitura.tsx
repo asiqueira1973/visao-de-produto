@@ -199,6 +199,7 @@ export function TokensDeLeitura({
         }}
       >
         <div
+          className="cabecalho-da-tabela"
           style={{
             display: "grid",
             gridTemplateColumns: GRADE,
@@ -221,6 +222,7 @@ export function TokensDeLeitura({
           return (
             <div
               key={token.id}
+              className="linha-da-tabela"
               style={{
                 display: "grid",
                 gridTemplateColumns: GRADE,
@@ -250,7 +252,7 @@ export function TokensDeLeitura({
                   {token.nome}
                 </span>
               </div>
-              <div
+              <div data-rotulo="Prefixo"
                 style={{
                   fontFamily: "var(--fonte-mono), monospace",
                   fontSize: 12,
@@ -259,10 +261,10 @@ export function TokensDeLeitura({
               >
                 {token.prefixo}…
               </div>
-              <div style={{ textAlign: "right", fontSize: 12, color: "var(--dim)" }}>
+              <div data-rotulo="Criado" style={{ textAlign: "right", fontSize: 12, color: "var(--dim)" }}>
                 {dataCurta(token.criada_em, "America/Sao_Paulo")}
               </div>
-              <div
+              <div data-rotulo="Último uso"
                 style={{
                   textAlign: "right",
                   fontSize: 12,
@@ -275,7 +277,7 @@ export function TokensDeLeitura({
                     ? horarioRelativo(token.ultimo_uso_em)
                     : "nunca usado"}
               </div>
-              <div style={{ textAlign: "right" }}>
+              <div className="no-fim-da-linha" style={{ textAlign: "right" }}>
                 {!revogado && (
                   <button
                     onClick={() =>

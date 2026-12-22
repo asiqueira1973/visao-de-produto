@@ -83,7 +83,7 @@ export function GradeDeTiles({
         style={{
           marginTop: 20,
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(288px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(288px, 100%), 1fr))",
           gap: 14,
         }}
       >

@@ -71,6 +71,7 @@ export function TabelaDeContas({ contas }: { contas: ContaAdministrada[] }) {
         }}
       >
         <div
+          className="cabecalho-da-tabela"
           style={{
             display: "grid",
             gridTemplateColumns: GRADE,
@@ -95,6 +96,7 @@ export function TabelaDeContas({ contas }: { contas: ContaAdministrada[] }) {
           return (
             <div
               key={c.conta_id}
+              className="linha-da-tabela"
               style={{
                 display: "grid",
                 gridTemplateColumns: GRADE,
@@ -121,21 +123,21 @@ export function TabelaDeContas({ contas }: { contas: ContaAdministrada[] }) {
                 </div>
               </div>
 
-              <div style={{ fontSize: 12.5, color: c.plano === "pago" ? "var(--text)" : "var(--dim)" }}>
+              <div data-rotulo="Plano" style={{ fontSize: 12.5, color: c.plano === "pago" ? "var(--text)" : "var(--dim)" }}>
                 {c.plano}
               </div>
 
-              <div style={{ fontSize: 12, color: estado.cor }}>{estado.texto}</div>
+              <div data-rotulo="Assinatura" style={{ fontSize: 12, color: estado.cor }}>{estado.texto}</div>
 
-              <div style={{ textAlign: "right", fontSize: 12.5 }}>{c.projetos}</div>
-              <div style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
+              <div data-rotulo="Produtos" style={{ textAlign: "right", fontSize: 12.5 }}>{c.projetos}</div>
+              <div data-rotulo="Eventos/mês" style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
                 {Number(c.eventos_no_mes).toLocaleString("pt-BR")}
               </div>
-              <div style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
+              <div data-rotulo="MCP/mês" style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
                 {c.consultas_no_mes}
               </div>
 
-              <div style={{ textAlign: "right" }}>
+              <div className="no-fim-da-linha" style={{ textAlign: "right" }}>
                 <button
                   onClick={() => alternarCortesia(c)}
                   disabled={pendente && mexendo === c.conta_id}

@@ -75,6 +75,9 @@ Além dessas, cada produto tem **Painel** (os gráficos que você fixou do catá
 (o histórico de cada identificador), **Catálogo** e **Configurações**, onde ficam a chave de
 ingestão, o prefixo dos nomes de evento e o fuso de exibição.
 
+No celular, o site pode ser instalado como aplicativo: no iPhone, pelo Safari, em
+**Compartilhar → Adicionar à Tela de Início**; no Android, pelo Chrome, em **Instalar app**.
+
 ## Arquitetura
 
 <p align="center">

@@ -58,7 +58,7 @@ export default async function Admin() {
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 72px" }}>
+      <div className="tela" style={{ padding: "26px 32px 72px" }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Administração</div>
         <div style={{ marginTop: 6, fontSize: 13, color: "var(--dim)", lineHeight: 1.6, maxWidth: 640 }}>
           Todas as contas da plataforma, com plano, assinatura e o que consumiram neste mês.
@@ -108,6 +108,7 @@ export default async function Admin() {
           {acoes.map((a, i) => (
             <div
               key={`${a.feito_em}-${i}`}
+              className="linha-da-tabela"
               style={{
                 display: "grid",
                 gridTemplateColumns: "150px 1fr 110px",

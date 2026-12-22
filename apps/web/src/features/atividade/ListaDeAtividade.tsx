@@ -155,7 +155,7 @@ export function ListaDeAtividade({
 
   return (
     <>
-      <div style={{ flex: "none", padding: "26px 32px 0" }}>
+      <div className="topo-da-tela" style={{ flex: "none", padding: "26px 32px 0" }}>
         <div
           style={{
             display: "flex",
@@ -171,6 +171,7 @@ export function ListaDeAtividade({
         </div>
 
         <div
+          className="filtros"
           style={{
             marginTop: 16,
             display: "flex",
@@ -249,6 +250,7 @@ export function ListaDeAtividade({
 
       <div
         onScroll={aoRolar}
+        className="tela"
         style={{
           flex: 1,
           overflowY: "auto",
@@ -289,6 +291,7 @@ export function ListaDeAtividade({
               <div
                 key={evento.id}
                 role="button"
+                className="linha-da-tabela"
                 tabIndex={0}
                 onClick={() => setAberto(evento)}
                 onKeyDown={(e) => {
@@ -335,7 +338,7 @@ export function ListaDeAtividade({
                   {evento.distinct_id}
                 </div>
                 <div style={{ fontSize: 12, color: "var(--dim)" }}>{evento.tela ?? "—"}</div>
-                <div style={{ fontSize: 12, color: "var(--faint)", textAlign: "right" }}>
+                <div className="no-fim-da-linha" style={{ fontSize: 12, color: "var(--faint)", textAlign: "right" }}>
                   {horarioRelativo(evento.ocorrido_em)}
                 </div>
               </div>

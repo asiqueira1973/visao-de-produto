@@ -63,7 +63,7 @@ export default async function Uso({
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 60px" }}>
+      <div className="tela" style={{ padding: "26px 32px 60px" }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Uso</div>
         <div style={{ marginTop: 5, fontSize: 13, color: "var(--dim)", maxWidth: 640 }}>
           Todos os eventos do catálogo, inclusive os que não ocorreram nenhuma vez no período.
@@ -100,6 +100,7 @@ export default async function Uso({
           }}
         >
           <div
+            className="cabecalho-da-tabela"
             style={{
               display: "grid",
               gridTemplateColumns: GRADE,
@@ -124,6 +125,7 @@ export default async function Uso({
               <Link
                 key={linha.nome}
                 href={`/p/${slug}/atividade?evento=${encodeURIComponent(linha.nome)}`}
+                className="linha-da-tabela"
                 style={{
                   display: "grid",
                   gridTemplateColumns: GRADE,
@@ -169,7 +171,7 @@ export default async function Uso({
                   </div>
                 </div>
 
-                <div
+                <div data-rotulo="Total"
                   style={{
                     textAlign: "right",
                     fontFamily: "var(--fonte-mono), monospace",
@@ -179,7 +181,7 @@ export default async function Uso({
                 >
                   {linha.total_no_periodo}
                 </div>
-                <div
+                <div data-rotulo="Únicos"
                   style={{
                     textAlign: "right",
                     fontFamily: "var(--fonte-mono), monospace",
@@ -189,7 +191,7 @@ export default async function Uso({
                 >
                   {linha.usuarios_unicos}
                 </div>
-                <div
+                <div data-rotulo="Última"
                   style={{
                     textAlign: "right",
                     fontSize: 12.5,

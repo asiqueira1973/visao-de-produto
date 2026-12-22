@@ -64,7 +64,7 @@ export default async function Pessoas({
 
     return (
       <div style={{ flex: 1, overflowY: "auto" }}>
-        <div style={{ padding: "26px 32px 60px", maxWidth: 900 }}>
+        <div className="tela" style={{ padding: "26px 32px 60px", maxWidth: 900 }}>
           <Link href={`/p/${slug}/pessoas`} style={{ fontSize: 12, color: "var(--dim)" }}>
             ← Pessoas
           </Link>
@@ -79,12 +79,13 @@ export default async function Pessoas({
               flexWrap: "wrap",
             }}
           >
-            <div>
+            <div style={{ minWidth: 0 }}>
               <div
                 style={{
                   fontFamily: "var(--fonte-mono), monospace",
                   fontSize: 18,
                   fontWeight: 500,
+                  overflowWrap: "anywhere",
                 }}
               >
                 {pessoa}
@@ -150,6 +151,7 @@ export default async function Pessoas({
                         fontSize: 11.5,
                         color: "var(--faint)",
                         marginTop: 2,
+                        overflowWrap: "anywhere",
                       }}
                     >
                       {evento.nome}
@@ -173,7 +175,7 @@ export default async function Pessoas({
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 60px", maxWidth: 900 }}>
+      <div className="tela" style={{ padding: "26px 32px 60px", maxWidth: 900 }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Pessoas</div>
         <div style={{ marginTop: 5, fontSize: 13, color: "var(--dim)" }}>
           Identificadores enviados pelo aplicativo.{" "}
@@ -190,6 +192,7 @@ export default async function Pessoas({
           }}
         >
           <div
+            className="cabecalho-da-tabela"
             style={{
               display: "grid",
               gridTemplateColumns: GRADE,
@@ -210,6 +213,7 @@ export default async function Pessoas({
             <Link
               key={p.distinct_id}
               href={`/p/${slug}/pessoas?pessoa=${encodeURIComponent(p.distinct_id)}`}
+              className="linha-da-tabela"
               style={{
                 display: "grid",
                 gridTemplateColumns: GRADE,
@@ -223,7 +227,7 @@ export default async function Pessoas({
               <div style={{ fontFamily: "var(--fonte-mono), monospace", fontSize: 13 }}>
                 {p.distinct_id}
               </div>
-              <div
+              <div data-rotulo="Eventos"
                 style={{
                   textAlign: "right",
                   fontFamily: "var(--fonte-mono), monospace",
@@ -232,10 +236,10 @@ export default async function Pessoas({
               >
                 {p.total_eventos}
               </div>
-              <div style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
+              <div data-rotulo="Primeiro" style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
                 {dataCurta(p.primeiro_visto_em, projeto.fuso_exibicao)}
               </div>
-              <div style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
+              <div data-rotulo="Último" style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
                 {horarioRelativo(p.ultimo_visto_em)}
               </div>
             </Link>

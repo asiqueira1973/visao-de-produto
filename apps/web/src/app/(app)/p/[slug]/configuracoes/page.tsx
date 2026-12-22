@@ -39,7 +39,7 @@ export default async function Configuracoes({ params }: { params: Promise<{ slug
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 60px", maxWidth: 720 }}>
+      <div className="tela" style={{ padding: "26px 32px 60px", maxWidth: 720 }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>
           Configurações
         </div>

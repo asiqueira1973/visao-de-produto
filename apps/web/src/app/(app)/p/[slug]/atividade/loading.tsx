@@ -10,7 +10,7 @@ const LARGURAS = [70, 58, 80, 64, 74, 52, 68, 60, 76];
 
 export default function Carregando() {
   return (
-    <div style={{ flex: 1, padding: "26px 32px 40px" }}>
+    <div className="tela" style={{ flex: 1, padding: "26px 32px 40px" }}>
       <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Atividade</div>
       <div style={{ marginTop: 24 }}>
         {LARGURAS.map((largura, indice) => (

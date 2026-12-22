@@ -71,6 +71,7 @@ export function BotaoGoogle({ destino }: { destino: string }) {
       <button
         onClick={entrar}
         disabled={entrando}
+        className="alvo-de-toque"
         style={{
           height: 36,
           borderRadius: 8,

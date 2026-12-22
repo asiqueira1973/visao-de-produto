@@ -25,14 +25,14 @@ export default async function Login({
   return (
     <div
       style={{
-        height: "100vh",
+        minHeight: "100dvh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         padding: 24,
       }}
     >
-      <div style={{ width: 352 }}>
+      <div style={{ width: "100%", maxWidth: 352 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span
             style={{

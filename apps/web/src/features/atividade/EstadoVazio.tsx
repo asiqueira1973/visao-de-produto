@@ -31,7 +31,7 @@ export async function EstadoVazio({ projetoId, slug }: { projetoId: string; slug
     .maybeSingle();
 
   return (
-    <div style={{ flex: 1, overflowY: "auto", padding: "26px 32px 60px" }}>
+    <div className="tela" style={{ flex: 1, overflowY: "auto", padding: "26px 32px 60px" }}>
       <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Atividade</div>
 
       <div style={{ maxWidth: 620, marginTop: 18 }}>

@@ -80,6 +80,7 @@ export function LinhasDoCatalogo({
         }}
       >
         <div
+          className="cabecalho-da-tabela"
           style={{
             display: "grid",
             gridTemplateColumns: GRADE,
@@ -104,6 +105,7 @@ export function LinhasDoCatalogo({
           return (
             <div
               key={linha.nome}
+              className="linha-da-tabela"
               style={{
                 display: "grid",
                 gridTemplateColumns: GRADE,
@@ -171,10 +173,10 @@ export function LinhasDoCatalogo({
                 </div>
               </div>
 
-              <div style={{ fontSize: 11.5, color: "var(--dim)", lineHeight: 1.45 }}>
+              <div data-rotulo="Telas" style={{ fontSize: 11.5, color: "var(--dim)", lineHeight: 1.45 }}>
                 {linha.telas.length > 0 ? linha.telas.join(", ") : "—"}
               </div>
-              <div
+              <div data-rotulo="Total"
                 style={{
                   textAlign: "right",
                   fontFamily: "var(--fonte-mono), monospace",
@@ -183,12 +185,12 @@ export function LinhasDoCatalogo({
               >
                 {linha.total_ocorrencias}
               </div>
-              <div style={{ textAlign: "right", fontSize: 12, color: "var(--dim)" }}>
+              <div data-rotulo="Primeira" style={{ textAlign: "right", fontSize: 12, color: "var(--dim)" }}>
                 {linha.primeira_ocorrencia_em
                   ? dataCurta(linha.primeira_ocorrencia_em, fuso)
                   : "—"}
               </div>
-              <div style={{ textAlign: "right", fontSize: 12, color: "var(--dim)" }}>
+              <div data-rotulo="Última" style={{ textAlign: "right", fontSize: 12, color: "var(--dim)" }}>
                 {linha.ultima_ocorrencia_em
                   ? horarioRelativo(linha.ultima_ocorrencia_em)
                   : "nunca"}

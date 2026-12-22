@@ -195,7 +195,7 @@ export function FormularioDoTomador({
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 12 }}>
+      <div className="uma-coluna-no-celular" style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 12 }}>
         <Campo
           nome={ehPj ? "CNPJ" : "CPF"}
           valor={dados.documento}

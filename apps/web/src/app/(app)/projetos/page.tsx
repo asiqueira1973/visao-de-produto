@@ -30,8 +30,9 @@ export default async function Projetos() {
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ maxWidth: 900, padding: "26px 32px 60px" }}>
+      <div className="tela" style={{ maxWidth: 900, padding: "26px 32px 60px" }}>
         <div
+          className="quebra-no-celular"
           style={{
             display: "flex",
             alignItems: "flex-end",
@@ -116,6 +117,7 @@ export default async function Projetos() {
             }}
           >
             <div
+              className="cabecalho-da-tabela"
               style={{
                 display: "grid",
                 gridTemplateColumns: GRADE,
@@ -135,6 +137,7 @@ export default async function Projetos() {
             {projetos.map((projeto) => (
               <div
                 key={projeto.id}
+                className="linha-da-tabela"
                 style={{
                   display: "grid",
                   gridTemplateColumns: GRADE,
@@ -158,7 +161,7 @@ export default async function Projetos() {
                   </div>
                 </div>
 
-                <div
+                <div data-rotulo="Eventos 24 h"
                   style={{
                     textAlign: "right",
                     fontFamily: "var(--fonte-mono), monospace",
@@ -170,16 +173,17 @@ export default async function Projetos() {
                   {projeto.eventos_24h}
                 </div>
 
-                <div style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
+                <div data-rotulo="Último" style={{ textAlign: "right", fontSize: 12.5, color: "var(--dim)" }}>
                   {projeto.ultimo_evento_em
                     ? horarioRelativo(projeto.ultimo_evento_em)
                     : "nenhum evento"}
                 </div>
 
-                <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", alignItems: "center" }}>
+                <div className="no-fim-da-linha" style={{ display: "flex", gap: 10, justifyContent: "flex-end", alignItems: "center" }}>
                   <BotaoArquivar projetoId={projeto.id} nome={projeto.nome} />
                   <Link
                     href={`/p/${projeto.slug}/atividade`}
+                    className="alvo-de-toque"
                     style={{
                       border: "1px solid var(--line2)",
                       borderRadius: 6,

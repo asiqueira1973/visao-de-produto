@@ -42,7 +42,7 @@ export default async function Assinar() {
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 72px", maxWidth: 760 }}>
+      <div className="tela" style={{ padding: "26px 32px 72px", maxWidth: 760 }}>
         <Link href="/conta/perfil" style={{ fontSize: 12, color: "var(--dim)" }}>
           ← Perfil
         </Link>

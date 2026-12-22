@@ -76,7 +76,7 @@ const estiloDoTituloDeSecao: React.CSSProperties = {
 export default function SobreOProduto() {
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
+      <div className="tela" style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>
           Sobre o produto
         </div>

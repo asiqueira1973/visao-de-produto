@@ -30,7 +30,7 @@ export default async function CredenciaisMcp() {
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 60px", maxWidth: 800 }}>
+      <div className="tela" style={{ padding: "26px 32px 60px", maxWidth: 800 }}>
         <TokensDeLeitura
           tokens={(data ?? []) as Credencial[]}
           urlDoMcp={urlDoMcp()}

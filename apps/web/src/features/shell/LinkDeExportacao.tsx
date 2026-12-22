@@ -38,6 +38,7 @@ export function LinkDeExportacao({
   return (
     <a
       href={url}
+      className="alvo-de-toque"
       style={{
         height: 30,
         padding: "0 11px",

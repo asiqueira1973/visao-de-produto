@@ -42,7 +42,7 @@ export default async function Catalogo({ params }: { params: Promise<{ slug: str
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 60px" }}>
+      <div className="tela" style={{ padding: "26px 32px 60px" }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Catálogo</div>
         <div style={{ marginTop: 5, fontSize: 13, color: "var(--dim)", maxWidth: 660 }}>
           Todos os eventos que este produto já registrou. A descrição é editada aqui e passa a

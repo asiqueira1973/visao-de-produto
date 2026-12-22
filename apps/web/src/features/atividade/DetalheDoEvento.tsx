@@ -74,7 +74,7 @@ export function DetalheDoEvento({
         aria-label="Detalhe do evento"
         style={{
           position: "relative",
-          width: 420,
+          width: "min(420px, 100%)",
           height: "100%",
           background: "var(--panel)",
           borderLeft: "1px solid var(--line)",
@@ -145,6 +145,9 @@ export function DetalheDoEvento({
               <span
                 style={{
                   fontSize: campo.mono ? 12.5 : 13,
+                  // Identificador comprido quebra em vez de vazar da gaveta.
+                  minWidth: 0,
+                  overflowWrap: "anywhere",
                   textAlign: "right",
                   fontFamily: campo.mono ? "var(--fonte-mono), monospace" : "inherit",
                   color: "var(--text)",

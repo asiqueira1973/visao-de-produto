@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sem conexão — Visão de Produto</title>
+    <!-- Página servida pelo service worker quando não há rede. Estilo embutido de
+         propósito: sem rede, nenhum outro arquivo chega. Cores da seção 13.2. -->
+    <style>
+      :root { --bg: #0b0c0e; --text: #e9eaee; --dim: #9b9ea6; --pri: #0a84ff; }
+      @media (prefers-color-scheme: light) {
+        :root { --bg: #ffffff; --text: #17181c; --dim: #63666e; --pri: #007aff; }
+      }
+      body {
+        margin: 0; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 24px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--bg); color: var(--text); font-family: system-ui, sans-serif;
+      }
+      main { max-width: 352px; }
+      h1 { margin: 0; font-size: 20px; font-weight: 600; }
+      p { margin: 8px 0 20px; font-size: 14px; line-height: 1.55; color: var(--dim); }
+      button {
+        width: 100%; height: 44px; border: 0; border-radius: 8px;
+        background: var(--pri); color: #fff; font: 600 14px system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sem conexão</h1>
+      <p>Os números vêm sempre do servidor, e nenhum fica guardado neste aparelho. Confira a internet e tente de novo.</p>
+      <button onclick="location.reload()">Tentar de novo</button>
+    </main>
+  </body>
+</html>

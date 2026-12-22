@@ -34,7 +34,7 @@ export default async function LayoutDoApp({ children }: { children: React.ReactN
   const { data: admin } = await supabase.rpc("fn_eh_admin");
 
   return (
-    <div style={{ height: "100vh", display: "flex", overflow: "hidden" }}>
+    <div className="casca">
       <MenuLateral
         projetos={projetos ?? []}
         email={user.email ?? "sem e-mail"}
@@ -44,6 +44,7 @@ export default async function LayoutDoApp({ children }: { children: React.ReactN
         style={{
           flex: 1,
           minWidth: 0,
+          minHeight: 0,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",

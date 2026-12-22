@@ -314,6 +314,12 @@ conector MCP do Supabase **não** alcança: ele responde `You do not have permis
     prefixo por regex para extrair o texto, e mexer nele mata o aviso em silêncio.
     **Não "corrija" essa divergência renomeando o banco** — ela é intencional, e a migração
     de schema não vale o risco num banco com app publicado nas lojas.
+14. **O site é um PWA, e tela nova precisa funcionar no celular** (divergência 29). O contêiner
+    da tela leva a classe `tela`; tabela em grade leva `cabecalho-da-tabela`, `linha-da-tabela`
+    e `data-rotulo` em cada célula. O ajuste vive no bloco `@media` de `globals.css`.
+    **O `sw.js` não pode guardar tela nem resposta de API**: elas trazem e-mail de usuário.
+    Manifesto, `sw.js` e `offline.html` ficam fora do `matcher` do `proxy.ts`, senão a
+    instalação some em silêncio.
 
 ## 8. Decisões tomadas com o dono nesta v1
 

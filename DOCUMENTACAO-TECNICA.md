@@ -453,6 +453,24 @@ política `contas_dono_total` limitando o alcance. Nada é apagado no ato: quem 
 `fn_expurga_contas_canceladas()`, 30 dias depois, em cascata. Reativar é a mesma escrita com
 `null`.
 
+### 5.7 — Aplicativo instalável no celular (PWA)
+
+| Peça | Onde | O que faz |
+|---|---|---|
+| Manifesto | `apps/web/src/app/manifest.ts` | Nome, ícones, cores e abertura sem a barra do navegador |
+| Ícones | `apps/web/public/icones/` e `src/app/apple-icon.png` | Derivados de `icon.svg`. O `recortavel` é o que o Android corta na forma dele |
+| Service worker | `apps/web/public/sw.js` | Sem rede, mostra `/offline.html`. Só isso |
+| Layout de celular | bloco `@media (max-width: 768px)` de `globals.css` | As telas usam estilo embutido, que só `!important` vence; por isso o ajuste fica concentrado ali, preso a classes como `tela` e `linha-da-tabela` |
+
+**O service worker não guarda tela nem dado**, de propósito: `distinct_id` costuma ser e-mail
+(seção 17.2), e uma cópia no aparelho sobreviveria ao "Sair". Sem internet, o app avisa em vez
+de mostrar número velho. Ao mudar `offline.html`, suba a versão do cache em `sw.js`.
+
+**O manifesto, o `sw.js` e o `offline.html` ficam fora do `matcher` do `proxy.ts`.** O navegador
+os busca sem sessão; se caíssem no login, a instalação sumiria sem erro que explicasse.
+
+Não há notificação push.
+
 ---
 
 ## 6. Divergências em relação ao spec
@@ -498,6 +516,7 @@ Numeração estável — não renumere.
 
 | 27 | Telas do grupo Conta | A seção 10 inventaria só "Credenciais MCP" dentro de Conta | O grupo ganhou **Perfil**, **Sobre o produto**, **Como usar** e **Termos e privacidade** | Pedido do dono. Nenhuma delas inventa dado ou regra: "Sobre" e "Como usar" são a seção 1, a 2 e o fluxo 9.1 escritos em linguagem de usuário; "Termos" é a seção 17 na voz de quem lê; e "Perfil" só expõe `contas`, `usuarios_conta` e `uso_mensal`, que já existiam sem tela. O princípio 0.6 pedia isso: cancelar a conta era regra implementada (11.17) sem nenhum caminho na interface — funcionalidade que exigia alguém do outro lado |
 | 28 | Cancelamento da conta | A regra 11.17 descreve o comportamento e o job de expurgo, mas não diz onde a pessoa pede | Zona de perigo no **Perfil**, com confirmação digitada (`APAGAR`), contagem do que será apagado, e faixa de aviso no topo de **todas** as telas enquanto a conta estiver marcada | Os 30 dias existem para a pessoa poder mudar de ideia, e mudar de ideia só é possível se ela lembrar que pediu — daí a faixa global. A confirmação digitada existe porque, depois dos 30 dias, não há ninguém que possa desfazer |
+| 29 | Uso pelo celular | O spec e as telas geradas só desenham desktop, com o menu de 248px sempre visível (seção 13.1) | O site é **instalável (PWA)** e tem layout próprio até 768px: menu em gaveta, barra no topo com o botão de atualizar, e tabela virando lista | Pedido do dono. É o mesmo site, sem segunda base de código. Acima de 768px nada muda |
 
 ### Limitação declarada
 

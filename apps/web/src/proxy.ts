@@ -94,6 +94,7 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Tudo, menos os assets estáticos do próprio Next.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // Tudo, menos os assets estáticos do próprio Next e os arquivos do PWA. Estes
+  // o navegador busca sem sessão: mandá-los para o login impediria a instalação.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|sw\\.js$|offline\\.html$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };

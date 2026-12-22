@@ -98,7 +98,7 @@ export default async function Painel({
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 60px" }}>
+      <div className="tela" style={{ padding: "26px 32px 60px" }}>
         <div
           style={{
             display: "flex",

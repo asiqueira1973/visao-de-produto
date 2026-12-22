@@ -38,6 +38,7 @@ function Linha({
 }) {
   return (
     <div
+      className="rotulo-e-valor"
       style={{
         display: "grid",
         gridTemplateColumns: "156px 1fr",
@@ -116,7 +117,7 @@ export default async function Perfil({
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
+      <div className="tela" style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Perfil</div>
         <div style={{ marginTop: 6, fontSize: 13, color: "var(--dim)", lineHeight: 1.6 }}>
           Quem está logado, o que a conta tem e o que ela consumiu neste mês.

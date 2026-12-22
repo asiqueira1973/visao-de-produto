@@ -86,7 +86,7 @@ export function FormularioDoProjeto({
         padding: "18px 18px 6px",
       }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div className="uma-coluna-no-celular" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         <label style={estiloDeRotulo}>
           Nome
           <input

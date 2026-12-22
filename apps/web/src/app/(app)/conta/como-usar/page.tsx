@@ -200,6 +200,7 @@ export default function ComoUsar() {
             {CAMPOS_DO_EVENTO.map((linha, indice) => (
               <div
                 key={linha.campo}
+                className="rotulo-e-valor"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "128px 1fr",
@@ -333,7 +334,7 @@ export default function ComoUsar() {
 
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
+      <div className="tela" style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
         <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Como usar</div>
         <div style={{ marginTop: 6, fontSize: 13, color: "var(--dim)", lineHeight: 1.6 }}>
           Do zero ao primeiro gráfico, na ordem. Os passos 1 a 4 você faz uma vez por aplicativo; do

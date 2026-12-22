@@ -82,7 +82,7 @@ export function ChaveDeIngestao({
         padding: 18,
       }}
     >
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 14 }}>
+      <div className="quebra-no-celular" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 14 }}>
         <div>
           <div style={{ fontSize: 13.5, fontWeight: 600 }}>Chave de ingestão (API key)</div>
           <div style={{ marginTop: 5, fontSize: 12.5, color: "var(--dim)", lineHeight: 1.5 }}>

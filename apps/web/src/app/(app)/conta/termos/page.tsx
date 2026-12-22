@@ -16,7 +16,7 @@ import { TextoDosTermos } from "@/features/termos/TextoDosTermos";
 export default function TermosEPrivacidade() {
   return (
     <div style={{ flex: 1, overflowY: "auto" }}>
-      <div style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
+      <div className="tela" style={{ padding: "26px 32px 72px", maxWidth: 800 }}>
         <TextoDosTermos />
       </div>
     </div>
