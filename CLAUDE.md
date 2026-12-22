@@ -251,13 +251,14 @@ A CLI do Supabase é devDependency do repo: use `./node_modules/.bin/supabase`, 
 instale global. Migrations são aplicadas pelo **MCP do Supabase** (`apply_migration`), e o
 arquivo `.sql` correspondente **sempre** é salvo em `supabase/migrations/` no mesmo commit.
 
-## 6.9 Publicar: três superfícies, três caminhos, nenhum automático
+## 6.9 Publicar: três superfícies, três caminhos, só o app é automático
 
-Apurado em 02/11/2026, publicando a renomeação de rótulos.
+Apurado em 02/11/2026, publicando a renomeação de rótulos. A linha do App foi corrigida em
+22/12/2026, publicando o PWA.
 
 | O que | Como | Pegadinha |
 |---|---|---|
-| **App** (`app.visaodeproduto.com.br`) | merge `dev` → `main` e push | **O push NÃO promove sozinho.** Ele gera um deployment que fica como preview; alguém precisa promover para Production no painel da Vercel. Não dê o trabalho por encerrado no `git push` |
+| **App** (`app.visaodeproduto.com.br`) | merge `dev` → `main` e push | **O push em `main` publica sozinho, em cerca de um minuto.** Não mande para `main` nada que ainda não possa ir ao ar; `dev` e as outras branches geram só preview. Depois do push, confira se o deployment ficou `READY` e se `app.visaodeproduto.com.br` está nos aliases dele |
 | **Site** (`visaodeproduto.com.br`) | `vercel --prod --yes --scope asiqueira1973s-projects`, rodado de dentro de `site-visao-de-produto/publico/` | **Sem o `--scope` dá `Not authorized`**, mesmo com o CLI logado: o projeto pertence ao time, e o escopo padrão é o pessoal. O erro não diz isso |
 | **Edge Functions** | `supabase functions deploy <nome> --project-ref glohvqzopiffdghwppor --no-verify-jwt` | **O `--no-verify-jwt` não é opcional.** `ingest` e `mcp` rodam com `verify_jwt=False`, e o padrão do deploy é `true` — esquecer a flag derruba a autenticação das duas. Confira antes e depois em `GET /v1/projects/{ref}/functions` |
 
